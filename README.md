@@ -68,5 +68,5 @@ Implementación de infraestructura como código (IaC) en **Azure Bicep** reutili
 - **`bicep snapshot` (solicitud de cambio):** La validación demostró que el incremento a **30 días** afectó exclusivamente a `deleteRetentionPolicy.days` en `test`, manteniendo `dev` en **7 días** sin cambios colaterales.
 
 ## Video demostrativo
--  [Se adjunta en el aula virtual](https://youtu.be/nccUOxKzQsA)
+-  https://youtu.be/nccUOxKzQsA
 
