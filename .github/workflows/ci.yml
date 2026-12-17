@@ -2,7 +2,7 @@ name: CI/CD Portal de Pedidos
 
 on:
   push:
-    branches: [ main, feature/** ]
+    branches: [ main ]
   pull_request:
     branches: [ main ]
 
@@ -51,9 +51,15 @@ jobs:
           python -m app.main &
           SERVER_PID=$!
           sleep 2
-          
-          RESPONSE=$(curl -s -f http://localhost:8080/salud
+
+          RESPONSE=$(curl -s -f http://localhost:8080/salud)
+          STATUS=$?
+          kill $SERVER_PID || true
+
+          if [ $STATUS -ne 0 ]; then
+            echo "Error: La aplicacion no devolvio HTTP 200"
+            exit 1
+          fi
+
           echo "Respuesta recibida: $RESPONSE"
           echo "$RESPONSE" | grep -q '"estado": "activo"'
-          
-          kill $SERVER_PID
