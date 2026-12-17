@@ -47,3 +47,26 @@ Para pruebas repetir con `params/test.bicepparam`, únicamente si el entorno de 
 - Parámetros: https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/parameter-files
 - CLI: https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/bicep-cli
 - What-if: https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/deploy-what-if
+
+## DEBER 1
+# Protección de Documentos en Azure Storage con Bicep - Comercial Andina
+
+## Descripción de la solución
+Implementación de infraestructura como código (IaC) en **Azure Bicep** reutilizando una única plantilla (`main.bicep`) parametrizada por entorno (`params/dev.bicepparam` y `params/test.bicepparam`) para prevenir la pérdida accidental de documentos mediante:
+- **Contenedor privado (`documentos`):** Configurado con `publicAccess: 'None'` y `allowBlobPublicAccess: false`.
+- **Eliminación temporal de blobs (*Soft Delete*):** Habilitada en `blobServices` con período de retención parametrizable (`retentionDays`), manteniendo intactas las políticas previas de cifrado, TLS 1.2 y acceso HTTPS.
+
+## Configuración de entornos
+
+| Entorno | Archivo de parámetros | Contenedor | Acceso público | Retención inicial | Retención final |
+| :--- | :--- | :--- | :--- | :---: | :---: |
+| **Desarrollo (`dev`)** | `params/dev.bicepparam` | `documentos` | `None` (Privado) | 7 días | **7 días** |
+| **Pruebas (`test`)** | `params/test.bicepparam` | `documentos` | `None` (Privado) | 14 días | **30 días** |
+
+## Resultados de validación
+- **`bicep build` y `bicep lint`:** Compilación exitosa sin errores ni advertencias.
+- **`bicep snapshot` (solicitud de cambio):** La validación demostró que el incremento a **30 días** afectó exclusivamente a `deleteRetentionPolicy.days` en `test`, manteniendo `dev` en **7 días** sin cambios colaterales.
+
+## Video demostrativo
+-  https://youtu.be/nccUOxKzQsA
+

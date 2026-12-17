@@ -1,31 +1,129 @@
 {
   "predictedResources": [
     {
-      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-udla-iac-demo/providers/Microsoft.Storage/storageAccounts/stdevopsjlwvsv65md3ba",
+      "id": "[resourceId(subscription().subscriptionId, resourceGroup().name, 'Microsoft.Storage/storageAccounts', 'stdevopstest')]",
       "type": "Microsoft.Storage/storageAccounts",
-      "name": "stdevopsjlwvsv65md3ba",
-      "apiVersion": "2023-05-01",
+      "name": "stdevopstest",
+      "apiVersion": "2026-09-01",
       "location": "eastus",
       "sku": {
         "name": "Standard_LRS"
       },
       "kind": "StorageV2",
-      "tags": {
-        "proyecto": "diplomado-devops",
-        "entorno": "test",
-        "responsable": "equipo-estudiante"
-      },
       "properties": {
-        "supportsHttpsTrafficOnly": true,
+        "allowCrossTenantDelegationSas": false,
+        "dualStackEndpointPreference": {
+          "publishIpv6Endpoint": false
+        },
+        "dnsEndpointType": "Standard",
+        "defaultToOAuthAuthentication": false,
+        "publicNetworkAccess": "Enabled",
+        "allowCrossTenantReplication": false,
         "minimumTlsVersion": "TLS1_2",
         "allowBlobPublicAccess": false,
-        "accessTier": "Hot"
+        "allowSharedKeyAccess": true,
+        "networkAcls": {
+          "ipv6Rules": [],
+          "bypass": "AzureServices",
+          "virtualNetworkRules": [],
+          "ipRules": [],
+          "defaultAction": "Allow"
+        },
+        "supportsHttpsTrafficOnly": true,
+        "encryption": {
+          "requireInfrastructureEncryption": false,
+          "services": {
+            "file": {
+              "keyType": "Account",
+              "enabled": true
+            },
+            "blob": {
+              "keyType": "Account",
+              "enabled": true
+            }
+          },
+          "keySource": "Microsoft.Storage"
+        },
+        "accessTier": "Cool"
+      }
+    },
+    {
+      "id": "[resourceId(subscription().subscriptionId, resourceGroup().name, 'Microsoft.Storage/storageAccounts/blobServices', 'stdevopstest', 'default')]",
+      "type": "Microsoft.Storage/storageAccounts/blobServices",
+      "name": "stdevopstest/default",
+      "apiVersion": "2026-09-01",
+      "properties": {
+        "staticWebsite": {
+          "enabled": false
+        },
+        "containerDeleteRetentionPolicy": {
+          "enabled": true,
+          "days": 7
+        },
+        "cors": {
+          "corsRules": []
+        },
+        "deleteRetentionPolicy": {
+          "allowPermanentDelete": false,
+          "enabled": true,
+          "days": 30
+        }
+      }
+    },
+    {
+      "id": "[resourceId(subscription().subscriptionId, resourceGroup().name, 'Microsoft.Storage/storageAccounts/blobServices/containers', 'stdevopstest', 'default', 'documentos')]",
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "name": "stdevopstest/default/documentos",
+      "apiVersion": "2026-09-01",
+      "properties": {
+        "publicAccess": "None"
+      }
+    },
+    {
+      "id": "[resourceId(subscription().subscriptionId, resourceGroup().name, 'Microsoft.Storage/storageAccounts/fileServices', 'stdevopstest', 'default')]",
+      "type": "Microsoft.Storage/storageAccounts/fileServices",
+      "name": "stdevopstest/default",
+      "apiVersion": "2026-09-01",
+      "properties": {
+        "protocolSettings": {
+          "smb": {
+            "encryptionInTransit": {
+              "required": true
+            }
+          }
+        },
+        "cors": {
+          "corsRules": []
+        },
+        "shareDeleteRetentionPolicy": {
+          "enabled": true,
+          "days": 7
+        }
+      }
+    },
+    {
+      "id": "[resourceId(subscription().subscriptionId, resourceGroup().name, 'Microsoft.Storage/storageAccounts/queueServices', 'stdevopstest', 'default')]",
+      "type": "Microsoft.Storage/storageAccounts/queueServices",
+      "name": "stdevopstest/default",
+      "apiVersion": "2026-09-01",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        }
+      }
+    },
+    {
+      "id": "[resourceId(subscription().subscriptionId, resourceGroup().name, 'Microsoft.Storage/storageAccounts/tableServices', 'stdevopstest', 'default')]",
+      "type": "Microsoft.Storage/storageAccounts/tableServices",
+      "name": "stdevopstest/default",
+      "apiVersion": "2026-09-01",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        }
       }
     }
   ],
   "diagnostics": [],
-  "outputs": {
-    "storageAccountId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-udla-iac-demo/providers/Microsoft.Storage/storageAccounts/stdevopsjlwvsv65md3ba",
-    "storageAccountName": "stdevopsjlwvsv65md3ba"
-  }
+  "outputs": {}
 }
