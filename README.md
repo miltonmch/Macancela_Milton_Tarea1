@@ -70,3 +70,15 @@ Implementación de infraestructura como código (IaC) en **Azure Bicep** reutili
 ## Video demostrativo
 -  https://youtu.be/nccUOxKzQsA
 
+## DEBER 2
+## Ejecuciones del Pipeline (Modo Mantenimiento)
+
+* **Ejecución 1 (Modo mantenimiento activado - Fallida en entrega):** [Enlace a la ejecución 1 en GitHub Actions]
+* **Ejecución 2 (Modo mantenimiento desactivado - Satisfactoria):** [Enlace a la ejecución 2 en GitHub Actions]
+
+### ¿Por qué las pruebas unitarias pasan mientras la comprobación de entrega falla?
+
+Las **pruebas unitarias** validan la lógica interna del código de forma aislada y controlada (simulando tanto `MAINTENANCE_MODE=false` como `MAINTENANCE_MODE=true` para confirmar que la aplicación responde 200 o 503 según corresponda). Como ambos comportamientos son correctos a nivel de código, los tests pasan.
+
+Por el contrario, la **comprobación de entrega** evalúa la disponibilidad real de la aplicación desplegada bajo su configuración de entorno activa (`MAINTENANCE_MODE=true`). Al detectar que el servicio devuelve un estado `503` (no disponible para usuarios finales), el *smoke test* bloquea la entrega para evitar desplegar en producción un portal que no puede recibir pedidos.
+
