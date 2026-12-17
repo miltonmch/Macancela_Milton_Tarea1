@@ -82,3 +82,5 @@ Las **pruebas unitarias** validan la lógica interna del código de forma aislad
 
 Por el contrario, la **comprobación de entrega** evalúa la disponibilidad real de la aplicación desplegada bajo su configuración de entorno activa (`MAINTENANCE_MODE=true`). Al detectar que el servicio devuelve un estado `503` (no disponible para usuarios finales), el *smoke test* bloquea la entrega para evitar desplegar en producción un portal que no puede recibir pedidos.
 
+https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/50149602322
+https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/50150540303
