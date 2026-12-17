@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 *.json
 !bicepconfig.
 !*.snapshot.json
@@ -7,3 +8,14 @@
 __pycache__/
 *.pyc
 .venv/
+=======
+*.json
+!bicepconfig.
+!*.snapshot.json
+.vscode/
+.env
+*.log
+__pycache__/
+*.pyc
+.venv/
+>>>>>>> origin/main
