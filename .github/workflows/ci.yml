@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 env:
-  MAINTENANCE_MODE: "true"
+  MAINTENANCE_MODE: "false"
 
 jobs:
   pruebas-y-empaquetado:
