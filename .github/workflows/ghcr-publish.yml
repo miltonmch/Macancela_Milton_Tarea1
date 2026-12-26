@@ -1,0 +1,72 @@
+name: Build, Test and Publish GHCR
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión a construir (ej. 1.0 o 2.0)"
+        required: true
+        default: "1.0"
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-test-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolver versión e imagen
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          IMAGE="ghcr.io/${{ github.repository_owner }}/portal-pedidos"
+          IMAGE_LOWER=$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "image=$IMAGE_LOWER" >> "$GITHUB_OUTPUT"
+
+      - name: Construir imagen
+        run: |
+          docker build \
+            --build-arg APP_VERSION=${{ steps.meta.outputs.version }} \
+            -t ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.version }} .
+
+      - name: Comprobar /pedidos/limite
+        run: |
+          docker run -d --name check-default -p 18081:8080 ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.version }}
+          sleep 2
+          curl -sf http://localhost:18081/pedidos/limite
+          docker rm -f check-default
+
+          docker run -d --name check-env -p 18082:8080 -e LIMITE_PEDIDOS=5 ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.version }}
+          sleep 2
+          curl -sf http://localhost:18082/pedidos/limite | grep -q '"limite_pedidos": 5'
+          docker rm -f check-env
+
+      - name: Login en GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar y mostrar digest
+        run: |
+          TAGGED="${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.version }}"
+          docker push "$TAGGED"
+          DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "$TAGGED")
+          echo "DIGEST=$DIGEST"
+          echo "### Publicación exitosa" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Imagen: \`$TAGGED\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Digest: \`$DIGEST\`" >> "$GITHUB_STEP_SUMMARY"
