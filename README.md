@@ -96,3 +96,22 @@ https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/50150540303
 | Inicial | `test` | `8082` | `v2.0` (`sha256:dc37b35c00bbfcc00492c356af5cd0e55def2e51502f06ab964b618d300e6225`) | Predeterminado | `{"aplicacion": "portal-pedidos", "version": "2.0", "limite_pedidos": 20, "modo_mantenimiento": false}` | [Run V2](https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/51986045674) |
 | Recuperación | `dev` | `8081` | `v2.0` (`sha256:dc37b35c00bbfcc00492c356af5cd0e55def2e51502f06ab964b618d300e6225`) | `LIMITE_PEDIDOS=5` | `{"aplicacion": "portal-pedidos", "version": "2.0", "limite_pedidos": 5, "modo_mantenimiento": false}` | [Run V2](https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/51986045674) |
 | Recuperación | `test` | `8082` | `v1.0` (`sha256:d85eedbea2f6c4bfb847a483a9890e3f5565acd20eddb82c3ebe8e40d7d013a1`) | Predeterminado | `{"aplicacion": "portal-pedidos", "version": "1.0", "limite_pedidos": 10, "modo_mantenimiento": false}` | [Run V1](https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/51986042497) |
+
+
+## DEBER 4 - Controles de Seguridad y Funcionamiento
+
+**Imagen evaluada (sin reconstruir):** `ghcr.io/miltonmch/portal-pedidos@sha256:dc37b35c00bbfcc00492c356af5cd0e55def2e51502f06ab964b618d300e6225`
+
+### Resultados del control operativo
+
+| Escenario | `LIMITE_PEDIDOS` | Solicitudes | Tasa de errores | Latencia p90 | Estado | Ejecución GitHub Actions |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| Inicial | `5` | `20` | `0.00%` | `0.58 ms` | Aprobado | [Run #3](https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/52023397044) |
+| Problemático | `20` | `20` | `50.00%` | `0.65 ms` | Fallido | [Run Problemático](https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/52023663024) |
+| Recuperado | `5` | `20` | `0.00%` | `0.91 ms` | Aprobado | [Run #5](https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/52023863753) |
+
+### Análisis de vulnerabilidades (Trivy)
+
+* **Resumen:** 141 hallazgos en total (`CRITICAL: 0`, `HIGH: 53`, `MEDIUM: 88`): **136** en `debian 13.8` (`HIGH: 53`, `MEDIUM: 83`) y **5** en `python-pkg` (`pip 25.0.1`, `MEDIUM: 5`, todas corregibles).
+* **Hallazgos relevantes:** En SO, `CVE-2026-146838` (`libc-bin`/`libc6`, `HIGH`), `CVE-2026-119374` (`libsqlite3-0`, `HIGH`) y `CVE-2026-16742` (`libsystemd0`/`libudev1`, `HIGH`); en Python, `CVE-2026-6357` y `CVE-2026-13346` en `pip`.
+* **Acción recomendada:** Actualizar `pip` en la imagen (o eliminar/aislar herramientas innecesarias en runtime), reconstruir y publicar un nuevo digest cuando se apliquen parches de SO, mantener fijado el `@sha256:...` en despliegues y conservar el escaneo de Trivy en CI (añadiendo `--scanners vuln` si buscas reducir tiempo/ruido).
