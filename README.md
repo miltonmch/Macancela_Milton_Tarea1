@@ -84,3 +84,15 @@ Por el contrario, la **comprobación de entrega** evalúa la disponibilidad real
 
 https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/50149602322
 https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/50150540303
+
+## DEBER 3
+
+* **V1:** [Run V1](https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/51986042497)
+* **V2:** [Run V2](https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/51986045674)
+
+| Escenario | Entorno | Puerto | Imagen / Digest | Config | Respuesta `/pedidos/limite` | Run GHCR |
+| :--- | :--- | :---: | :--- | :--- | :--- | :--- |
+| Inicial | `dev` | `8081` | `v2.0` (`sha256:dc37b35c00bbfcc00492c356af5cd0e55def2e51502f06ab964b618d300e6225`) | `LIMITE_PEDIDOS=5` | `{"aplicacion": "portal-pedidos", "version": "2.0", "limite_pedidos": 5, "modo_mantenimiento": false}` | [Run V2](https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/51986045674) |
+| Inicial | `test` | `8082` | `v2.0` (`sha256:dc37b35c00bbfcc00492c356af5cd0e55def2e51502f06ab964b618d300e6225`) | Predeterminado | `{"aplicacion": "portal-pedidos", "version": "2.0", "limite_pedidos": 20, "modo_mantenimiento": false}` | [Run V2](https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/51986045674) |
+| Recuperación | `dev` | `8081` | `v2.0` (`sha256:dc37b35c00bbfcc00492c356af5cd0e55def2e51502f06ab964b618d300e6225`) | `LIMITE_PEDIDOS=5` | `{"aplicacion": "portal-pedidos", "version": "2.0", "limite_pedidos": 5, "modo_mantenimiento": false}` | [Run V2](https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/51986045674) |
+| Recuperación | `test` | `8082` | `v1.0` (`sha256:d85eedbea2f6c4bfb847a483a9890e3f5565acd20eddb82c3ebe8e40d7d013a1`) | Predeterminado | `{"aplicacion": "portal-pedidos", "version": "1.0", "limite_pedidos": 10, "modo_mantenimiento": false}` | [Run V1](https://github.com/miltonmch/Macancela_Milton_Tarea1/actions/runs/51986042497) |
