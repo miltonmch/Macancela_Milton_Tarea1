@@ -10,7 +10,7 @@ ENV APP_VERSION=${APP_VERSION}
 
 WORKDIR /app
 
-COPY main.py .
+COPY app/main.py ./main.py
 
 EXPOSE 8080
 
