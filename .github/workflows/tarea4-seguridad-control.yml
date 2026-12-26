@@ -1,0 +1,82 @@
+name: Tarea 4 - Seguridad Trivy y Control Operativo
+
+on:
+  workflow_dispatch:
+    inputs:
+      escenario:
+        description: "Escenario a evaluar"
+        required: true
+        type: choice
+        options:
+          - inicial
+          - problematico
+          - recuperado
+        default: inicial
+      limite_pedidos:
+        description: "Valor de LIMITE_PEDIDOS para el contenedor"
+        required: true
+        type: string
+        default: "5"
+
+permissions:
+  contents: read
+  packages: read
+
+env:
+  IMAGE_DIGEST: ghcr.io/miltonmch/portal-pedidos@sha256:dc37b35c00bbfcc00492c356af5cd0e55def2e51502f06ab964b618d300e6225
+
+jobs:
+  trivy-scan:
+    name: Analisis de vulnerabilidades (Trivy)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login a GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Escanear imagen con Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ env.IMAGE_DIGEST }}
+          format: table
+          severity: CRITICAL,HIGH,MEDIUM
+          exit-code: "0"
+
+  control-operativo:
+    name: Control operativo (${{ inputs.escenario }})
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Login a GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Iniciar contenedor (misma imagen v2.0, sin reconstruir)
+        run: |
+          docker run -d --name portal-pedidos \
+            -p 8080:8080 \
+            -e LIMITE_PEDIDOS="${{ inputs.limite_pedidos }}" \
+            "${{ env.IMAGE_DIGEST }}"
+          sleep 3
+
+      - name: Ejecutar script de control operativo (20 solicitudes)
+        env:
+          BASE_URL: http://localhost:8080
+          TOTAL_REQUESTS: "20"
+          EXPECTED_LIMIT: "5"
+          MAX_ERROR_RATE: "1.0"
+          MAX_P90_MS: "500.0"
+        run: |
+          python3 scripts/control_operativo.py
+
+      - name: Limpiar contenedor
+        if: always()
+        run: docker rm -f portal-pedidos || true
